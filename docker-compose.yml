@@ -1,0 +1,28 @@
+services:
+  double-take-custom:
+    build:
+      context: .
+      dockerfile: .build/Dockerfile
+    image: darkmagnet19/double-take-custom:latest
+    container_name: double-take-custom
+    restart: unless-stopped
+    environment:
+      STORAGE_PATH: /data
+      CONFIG_PATH: /data/config
+      MEDIA_PATH: /data
+      SERVER_PORT: 3000
+      TZ: ${TZ:-Asia/Kolkata}
+    volumes:
+      - double-take-data:/data
+    ports:
+      - "${DOUBLE_TAKE_PORT:-7000}:3000"
+    init: true
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  double-take-data:
