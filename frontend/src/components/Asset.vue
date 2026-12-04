@@ -169,7 +169,7 @@
             </small>
             <small v-if="type === 'train'">{{ asset.name }}</small>
           </div>
-          <Button
+          <PrimeButton
             v-if="type === 'match'"
             :icon="reprocessing ? 'pi pi-spin pi-spinner' : 'pi pi-refresh'"
             class="reprocess-btn p-button-sm"
@@ -185,7 +185,7 @@
 <script>
 import VLazyImage from 'v-lazy-image';
 
-import Button from 'primevue/button';
+import PrimeButton from 'primevue/button';
 import Badge from 'primevue/badge';
 import Card from 'primevue/card';
 import DataTable from 'primevue/datatable';
@@ -212,7 +212,7 @@ export default {
     DataTable,
     Column,
     Dropdown,
-    Button,
+    PrimeButton,
     VLazyImage,
   },
   data: () => ({

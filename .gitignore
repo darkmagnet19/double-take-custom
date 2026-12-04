@@ -11,3 +11,4 @@ frontend/dist
 .env
 .env.*.local
 config.yml
+custom-config/config.yml
